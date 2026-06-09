@@ -1,0 +1,18 @@
+# Databricks App runtime config. Lives at the root of source_code_path (./src).
+# The base image runs `uv` against the committed uv.lock for a reproducible env.
+command:
+  - uvicorn
+  - app.main:app
+  - --host
+  - "0.0.0.0"
+  - --port
+  - "8000"
+
+env:
+  # The LLM endpoint is configuration, not code — swap models without a redeploy of logic.
+  - name: LLM_ENDPOINT
+    value: databricks-claude-haiku-4-5
+  # Must match resources.database_instances.agent_db.name in databricks.yml.
+  # The app mints a fresh OAuth credential for this instance at runtime (see db.py).
+  - name: LAKEBASE_INSTANCE_NAME
+    value: agent-app-ref-db

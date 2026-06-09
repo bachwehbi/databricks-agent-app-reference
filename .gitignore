@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.databricks/
+.env
+# NOTE: uv.lock is COMMITTED on purpose — it is the reproducibility guarantee.

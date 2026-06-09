@@ -1,0 +1,45 @@
+# One bundle = the agent app AND its Lakebase state store, versioned together.
+# Same bundle -> same deployment, across environments AND clouds (Q2 / Q7).
+#   databricks bundle validate -t dev
+#   databricks bundle deploy   -t dev
+#   databricks bundle deploy   -t azure
+bundle:
+  name: agent-app-reference
+
+resources:
+  # Pro-code agent frontend. Source (incl. app.yaml + uv.lock) lives in ./src.
+  apps:
+    agent_app:
+      name: agent-app-reference
+      source_code_path: ./src
+      description: "Reference pro-code agent app — uv-locked, Lakebase-backed, MLflow-traced"
+
+  # Lakebase (managed Postgres) provisioned by the SAME bundle. The app connects with
+  # short-lived OAuth credentials (no static password). CU_1 = smallest capacity.
+  # NOTE: deploying a DB instance starts it immediately and incurs cost.
+  database_instances:
+    agent_db:
+      name: agent-app-ref-db
+      capacity: CU_1
+
+# Multi-cloud + multi-env. The SAME definition deploys to AWS and Azure; only the host
+# changes. (Lakebase-in-bundles + Apps are documented on both AWS and Azure.)
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      # Replace with your AWS workspace URL.
+      host: https://your-workspace.cloud.databricks.com
+
+  aws:
+    mode: production
+    workspace:
+      # Replace with your AWS workspace URL.
+      host: https://your-workspace.cloud.databricks.com
+
+  azure:
+    mode: production
+    workspace:
+      # Replace with your Azure workspace URL.
+      host: https://adb-XXXXXXXXXXXX.XX.azuredatabricks.net

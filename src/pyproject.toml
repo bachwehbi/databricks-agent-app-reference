@@ -1,0 +1,23 @@
+[project]
+name = "databricks-agent-app-reference"
+version = "0.1.0"
+description = "Reference pro-code agent app on Databricks: uv-locked, Lakebase-backed, MLflow-traced, one-bundle deploy"
+# Pin the interpreter. The Databricks Apps base image ships Python 3.11; pin to match.
+requires-python = ">=3.11,<3.12"
+
+# Declare EVERY dependency explicitly with bounds. Your declarations override the
+# pre-installed versions in the Apps base image -> you control your dependency tree.
+# `uv.lock` (committed) then pins the full transitive tree + hashes => reproducible deploys.
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "databricks-sdk==0.40.0",
+    "openai==1.59.6",
+    "mlflow-skinny==3.1.4",
+    "psycopg[binary]==3.2.3",
+    "pydantic==2.10.4",
+]
+
+[tool.uv]
+# Reproducibility knobs: refuse to silently re-resolve at install time.
+# `uv sync --frozen` / `uv pip install` from the lock => identical env every deploy.
