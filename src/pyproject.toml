@@ -11,7 +11,7 @@ requires-python = ">=3.11,<3.12"
 dependencies = [
     "fastapi==0.115.6",
     "uvicorn[standard]==0.34.0",
-    "databricks-sdk==0.40.0",
+    "databricks-sdk==0.76.0",
     "openai==1.59.6",
     "mlflow-skinny==3.1.4",
     "psycopg[binary]==3.2.3",
